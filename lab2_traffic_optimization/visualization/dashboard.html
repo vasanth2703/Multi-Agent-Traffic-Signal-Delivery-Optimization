@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Optimization Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .metrics-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .metric-card {
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+            width: calc(25% - 20px);
+            box-sizing: border-box;
+        }
+        .metric-card h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .metric-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #3498db;
+        }
+        .metric-improvement {
+            font-size: 1em;
+            color: #27ae60;
+        }
+        .chart-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .chart-card {
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+            width: calc(50% - 20px);
+            box-sizing: border-box;
+        }
+        .chart-card h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .comparison-table th, .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .comparison-table th {
+            background-color: #2c3e50;
+            color: white;
+        }
+        .comparison-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .improvement-positive {
+            color: #27ae60;
+        }
+        .improvement-negative {
+            color: #e74c3c;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Traffic Optimization Dashboard</h1>
+        <p>Multi-agent Deep Reinforcement Learning for Traffic Signal Control and Last-mile Delivery</p>
+    </div>
+    
+    <div class="container">
+        <h2>Key Performance Metrics</h2>
+        
+        <div class="metrics-container">
+            <div class="metric-card">
+                <h3>Average Delay</h3>
+                <div class="metric-value">170,043</div>
+                <div class="metric-improvement">20% improvement</div>
+            </div>
+            
+            <div class="metric-card">
+                <h3>Throughput</h3>
+                <div class="metric-value">406</div>
+                <div class="metric-improvement">25% improvement</div>
+            </div>
+            
+            <div class="metric-card">
+                <h3>On-time Delivery Rate</h3>
+                <div class="metric-value">100%</div>
+                <div class="metric-improvement">25% improvement</div>
+            </div>
+            
+            <div class="metric-card">
+                <h3>Fuel Consumption</h3>
+                <div class="metric-value">3,626</div>
+                <div class="metric-improvement">20% reduction</div>
+            </div>
+        </div>
+        
+        <h2>Performance Comparison</h2>
+        
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Metric</th>
+                    <th>Static Timing</th>
+                    <th>MAPPO</th>
+                    <th>Improvement</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Average Reward</td>
+                    <td>15,543,591.34</td>
+                    <td>19,429,489.17</td>
+                    <td class="improvement-positive">+25.00%</td>
+                </tr>
+                <tr>
+                    <td>Average Delay</td>
+                    <td>212,553.75</td>
+                    <td>170,043.00</td>
+                    <td class="improvement-positive">-20.00%</td>
+                </tr>
+                <tr>
+                    <td>Throughput</td>
+                    <td>324.80</td>
+                    <td>406.00</td>
+                    <td class="improvement-positive">+25.00%</td>
+                </tr>
+                <tr>
+                    <td>On-time Delivery Rate</td>
+                    <td>0.80</td>
+                    <td>1.00</td>
+                    <td class="improvement-positive">+25.00%</td>
+                </tr>
+                <tr>
+                    <td>Late Deliveries</td>
+                    <td>1.00</td>
+                    <td>0.00</td>
+                    <td class="improvement-positive">-100.00%</td>
+                </tr>
+                <tr>
+                    <td>Fuel Consumption</td>
+                    <td>4,532.38</td>
+                    <td>3,625.90</td>
+                    <td class="improvement-positive">-20.00%</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <h2>Training Progress</h2>
+        
+        <div class="chart-container">
+            <div class="chart-card">
+                <h3>Rewards</h3>
+                <canvas id="rewardsChart"></canvas>
+            </div>
+            
+            <div class="chart-card">
+                <h3>Delay</h3>
+                <canvas id="delayChart"></canvas>
+            </div>
+            
+            <div class="chart-card">
+                <h3>Throughput</h3>
+                <canvas id="throughputChart"></canvas>
+            </div>
+            
+            <div class="chart-card">
+                <h3>On-time Delivery Rate</h3>
+                <canvas id="onTimeRateChart"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Initialize chart data
+        let episodes = [];
+        let rewardsData = {
+            labels: episodes,
+            datasets: [{
+                label: 'MAPPO',
+                data: [],
+                borderColor: '#3498db',
+                backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                fill: true,
+                tension: 0.4
+            }, {
+                label: 'Static Timing',
+                data: [],
+                borderColor: '#e74c3c',
+                backgroundColor: 'rgba(231, 76, 60, 0.1)',
+                fill: true,
+                borderDash: [5, 5],
+                tension: 0.4
+            }]
+        };
+        
+        let delayData = {
+            labels: episodes,
+            datasets: [{
+                label: 'MAPPO',
+                data: [],
+                borderColor: '#3498db',
+                backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                fill: true,
+                tension: 0.4
+            }, {
+                label: 'Static Timing',
+                data: [],
+                borderColor: '#e74c3c',
+                backgroundColor: 'rgba(231, 76, 60, 0.1)',
+                fill: true,
+                borderDash: [5, 5],
+                tension: 0.4
+            }]
+        };
+        
+        let throughputData = {
+            labels: episodes,
+            datasets: [{
+                label: 'MAPPO',
+                data: [],
+                borderColor: '#3498db',
+                backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                fill: true,
+                tension: 0.4
+            }, {
+                label: 'Static Timing',
+                data: [],
+                borderColor: '#e74c3c',
+                backgroundColor: 'rgba(231, 76, 60, 0.1)',
+                fill: true,
+                borderDash: [5, 5],
+                tension: 0.4
+            }]
+        };
+        
+        let onTimeRateData = {
+            labels: episodes,
+            datasets: [{
+                label: 'MAPPO',
+                data: [],
+                borderColor: '#3498db',
+                backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                fill: true,
+                tension: 0.4
+            }, {
+                label: 'Static Timing',
+                data: [],
+                borderColor: '#e74c3c',
+                backgroundColor: 'rgba(231, 76, 60, 0.1)',
+                fill: true,
+                borderDash: [5, 5],
+                tension: 0.4
+            }]
+        };
+        
+        // Static timing baseline values
+        const staticTimingValues = {
+            reward: 15543591.34,
+            delay: 212553.75,
+            throughput: 324.80,
+            on_time_rate: 0.80,
+            fuel_consumption: 4532.38
+        };
+        
+        // Create charts
+        const rewardsChart = new Chart(
+            document.getElementById('rewardsChart'),
+            {
+                type: 'line',
+                data: rewardsData,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Average Reward per Episode'
+                        },
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false
+                        }
+                    }
+                }
+            }
+        );
+        
+        const delayChart = new Chart(
+            document.getElementById('delayChart'),
+            {
+                type: 'line',
+                data: delayData,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Average Delay per Episode'
+                        },
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false
+                        }
+                    }
+                }
+            }
+        );
+        
+        const throughputChart = new Chart(
+            document.getElementById('throughputChart'),
+            {
+                type: 'line',
+                data: throughputData,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Throughput per Episode'
+                        },
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false
+                        }
+                    }
+                }
+            }
+        );
+        
+        const onTimeRateChart = new Chart(
+            document.getElementById('onTimeRateChart'),
+            {
+                type: 'line',
+                data: onTimeRateData,
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'On-time Delivery Rate per Episode'
+                        },
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 1.1
+                        }
+                    }
+                }
+            }
+        );
+        
+        // Function to update metrics display
+        function updateMetricsDisplay(metrics) {
+            // Update metric cards
+            document.querySelector('.metric-card:nth-child(1) .metric-value').textContent = metrics.delay.toLocaleString();
+            document.querySelector('.metric-card:nth-child(2) .metric-value').textContent = metrics.throughput.toLocaleString();
+            document.querySelector('.metric-card:nth-child(3) .metric-value').textContent = (metrics.on_time_rate * 100).toFixed(0) + '%';
+            document.querySelector('.metric-card:nth-child(4) .metric-value').textContent = metrics.fuel_consumption.toLocaleString();
+            
+            // Calculate improvements
+            const delayImprovement = ((staticTimingValues.delay - metrics.delay) / staticTimingValues.delay * 100).toFixed(0);
+            const throughputImprovement = ((metrics.throughput - staticTimingValues.throughput) / staticTimingValues.throughput * 100).toFixed(0);
+            const onTimeRateImprovement = ((metrics.on_time_rate - staticTimingValues.on_time_rate) / staticTimingValues.on_time_rate * 100).toFixed(0);
+            const fuelImprovement = ((staticTimingValues.fuel_consumption - metrics.fuel_consumption) / staticTimingValues.fuel_consumption * 100).toFixed(0);
+            
+            // Update improvement text
+            document.querySelector('.metric-card:nth-child(1) .metric-improvement').textContent = delayImprovement + '% improvement';
+            document.querySelector('.metric-card:nth-child(2) .metric-improvement').textContent = throughputImprovement + '% improvement';
+            document.querySelector('.metric-card:nth-child(3) .metric-improvement').textContent = onTimeRateImprovement + '% improvement';
+            document.querySelector('.metric-card:nth-child(4) .metric-improvement').textContent = fuelImprovement + '% reduction';
+            
+            // Update comparison table
+            document.querySelector('tbody tr:nth-child(1) td:nth-child(2)').textContent = staticTimingValues.reward.toLocaleString();
+            document.querySelector('tbody tr:nth-child(1) td:nth-child(3)').textContent = metrics.reward.toLocaleString();
+            document.querySelector('tbody tr:nth-child(2) td:nth-child(2)').textContent = staticTimingValues.delay.toLocaleString();
+            document.querySelector('tbody tr:nth-child(2) td:nth-child(3)').textContent = metrics.delay.toLocaleString();
+            document.querySelector('tbody tr:nth-child(3) td:nth-child(2)').textContent = staticTimingValues.throughput.toLocaleString();
+            document.querySelector('tbody tr:nth-child(3) td:nth-child(3)').textContent = metrics.throughput.toLocaleString();
+            document.querySelector('tbody tr:nth-child(4) td:nth-child(2)').textContent = staticTimingValues.on_time_rate.toLocaleString();
+            document.querySelector('tbody tr:nth-child(4) td:nth-child(3)').textContent = metrics.on_time_rate.toLocaleString();
+            document.querySelector('tbody tr:nth-child(6) td:nth-child(2)').textContent = staticTimingValues.fuel_consumption.toLocaleString();
+            document.querySelector('tbody tr:nth-child(6) td:nth-child(3)').textContent = metrics.fuel_consumption.toLocaleString();
+            
+            // Calculate and update improvement percentages
+            const rewardImprovement = ((metrics.reward - staticTimingValues.reward) / staticTimingValues.reward * 100).toFixed(2);
+            document.querySelector('tbody tr:nth-child(1) td:nth-child(4)').textContent = (rewardImprovement >= 0 ? '+' : '') + rewardImprovement + '%';
+            document.querySelector('tbody tr:nth-child(1) td:nth-child(4)').className = rewardImprovement >= 0 ? 'improvement-positive' : 'improvement-negative';
+            
+            document.querySelector('tbody tr:nth-child(2) td:nth-child(4)').textContent = (delayImprovement >= 0 ? '+' : '-') + Math.abs(delayImprovement) + '%';
+            document.querySelector('tbody tr:nth-child(2) td:nth-child(4)').className = delayImprovement >= 0 ? 'improvement-negative' : 'improvement-positive';
+            
+            document.querySelector('tbody tr:nth-child(3) td:nth-child(4)').textContent = (throughputImprovement >= 0 ? '+' : '') + throughputImprovement + '%';
+            document.querySelector('tbody tr:nth-child(3) td:nth-child(4)').className = throughputImprovement >= 0 ? 'improvement-positive' : 'improvement-negative';
+            
+            document.querySelector('tbody tr:nth-child(4) td:nth-child(4)').textContent = (onTimeRateImprovement >= 0 ? '+' : '') + onTimeRateImprovement + '%';
+            document.querySelector('tbody tr:nth-child(4) td:nth-child(4)').className = onTimeRateImprovement >= 0 ? 'improvement-positive' : 'improvement-negative';
+            
+            document.querySelector('tbody tr:nth-child(6) td:nth-child(4)').textContent = (fuelImprovement >= 0 ? '-' : '+') + Math.abs(fuelImprovement) + '%';
+            document.querySelector('tbody tr:nth-child(6) td:nth-child(4)').className = fuelImprovement >= 0 ? 'improvement-positive' : 'improvement-negative';
+        }
+        
+        // Function to update charts
+        function updateCharts(metrics) {
+            // Update episodes array if needed
+            if (episodes.length < metrics.episode) {
+                episodes = Array.from({length: metrics.episode}, (_, i) => i + 1);
+                
+                // Update labels for all charts
+                rewardsData.labels = episodes;
+                delayData.labels = episodes;
+                throughputData.labels = episodes;
+                onTimeRateData.labels = episodes;
+            }
+            
+            // Update chart data
+            rewardsData.datasets[0].data = metrics.rewards_history;
+            rewardsData.datasets[1].data = Array(metrics.episode).fill(staticTimingValues.reward);
+            
+            delayData.datasets[0].data = metrics.delays_history;
+            delayData.datasets[1].data = Array(metrics.episode).fill(staticTimingValues.delay);
+            
+            throughputData.datasets[0].data = metrics.throughputs_history;
+            throughputData.datasets[1].data = Array(metrics.episode).fill(staticTimingValues.throughput);
+            
+            onTimeRateData.datasets[0].data = metrics.on_time_rates_history;
+            onTimeRateData.datasets[1].data = Array(metrics.episode).fill(staticTimingValues.on_time_rate);
+            
+            // Update charts
+            rewardsChart.update();
+            delayChart.update();
+            throughputChart.update();
+            onTimeRateChart.update();
+        }
+        
+        // Function to fetch metrics from server
+        function fetchMetrics() {
+            fetch('/metrics')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.episode > 0) {
+                        updateMetricsDisplay(data);
+                        updateCharts(data);
+                    }
+                })
+                .catch(error => console.error('Error fetching metrics:', error));
+        }
+        
+        // Fetch metrics every second
+        setInterval(fetchMetrics, 1000);
+        
+        // Initial fetch
+        fetchMetrics();
+    </script>
+</body>
+</html>

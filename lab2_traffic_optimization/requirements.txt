@@ -1,0 +1,34 @@
+# Core ML/RL libraries
+torch>=1.12.0
+numpy>=1.21.0
+gymnasium>=0.26.0
+stable-baselines3>=1.6.0
+tensorboard>=2.10.0
+
+# Multi-agent RL
+ray[rllib]>=2.0.0
+pettingzoo>=1.18.0
+
+# Optimization and routing
+ortools>=9.4.0
+networkx>=2.8.0
+
+# Visualization and analysis
+matplotlib>=3.5.0
+seaborn>=0.11.0
+plotly>=5.10.0
+pandas>=1.4.0
+
+# Environment simulation
+pygame>=2.1.0
+opencv-python>=4.6.0
+
+# Utilities
+tqdm>=4.64.0
+wandb>=0.13.0
+hydra-core>=1.2.0
+omegaconf>=2.2.0
+
+# Testing
+pytest>=7.1.0
+pytest-cov>=3.0.0
